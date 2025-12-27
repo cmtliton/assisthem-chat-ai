@@ -18,6 +18,26 @@ const handleSendMessage = () => {
     textareaRef.value?.focus(); // Refocus the textarea
   });
 };
+
+const payWithBkash = async () => {
+  try {
+    const response = await fetch('/api/bkash/create', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        amount: 100,
+        orderID: 'ORD1020069',
+        intent: 'sale',
+      }),
+    });
+    const data = await response.json();
+    window.location.href = data.bkashURL;
+  } catch (error) {
+    console.error(error);
+  }
+};
 const adjustTextareaHeight = async (): Promise<void> => {
   if (textareaRef.value) {
     textareaRef.value.style.height = "auto"; // Reset height
@@ -61,6 +81,14 @@ watch(
       class="absolute right-3 bottom-3 rounded-full"
       square
     />
+    <UButton
+      color="primary"
+      variant="solid"
+      class="absolute right-14 bottom-3 rounded-full"
+      @click="payWithBkash"
+    >
+      Pay with bKash
+    </UButton>
   </form>
 </template>
 
