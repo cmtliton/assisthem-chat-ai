@@ -35,6 +35,9 @@ importers:
       ai:
         specifier: 4.3.16
         version: 4.3.16(react@19.1.0)(zod@3.25.56)
+      bkash-payment-gateway:
+        specifier: ^2.0.1
+        version: 2.0.1
       eslint:
         specifier: ^9.28.0
         version: 9.28.0(jiti@2.4.2)
@@ -1836,6 +1839,10 @@ packages:
 
   birpc@2.3.0:
     resolution: {integrity: sha512-ijbtkn/F3Pvzb6jHypHRyve2QApOCZDR25D/VnkY2G/lBNcXCTsnsCxgY4k4PkVB7zfwzYbY3O9Lcqe3xufS5g==}
+
+  bkash-payment-gateway@2.0.1:
+    resolution: {integrity: sha512-BlL+8GYu7/mefp0WBqJvug6f/yEfBnnsKiNSj/uoJek83teAEUKGxUB4mRRSWgx/1L4KXOsL7XTD4TeBGICohA==}
+    engines: {node: '>=10'}
 
   blob-to-buffer@1.2.9:
     resolution: {integrity: sha512-BF033y5fN6OCofD3vgHmNtwZWRcq9NLyyxyILx9hfMy1sXYy4ojFl765hJ2lP0YaN2fuxPaLO2Vzzoxy0FLFFA==}
@@ -7485,6 +7492,13 @@ snapshots:
       file-uri-to-path: 1.0.0
 
   birpc@2.3.0: {}
+
+  bkash-payment-gateway@2.0.1:
+    dependencies:
+      abort-controller: 3.0.0
+      node-fetch: 2.7.0
+    transitivePeerDependencies:
+      - encoding
 
   blob-to-buffer@1.2.9: {}
 
